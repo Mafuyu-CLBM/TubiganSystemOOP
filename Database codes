@@ -1,0 +1,50 @@
+CREATE DATABASE tubigansys1;
+
+USE tubigansys1;
+
+CREATE TABLE login (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password1 VARCHAR(255) NOT NULL
+);
+
+____________________________________________________________________________
+
+CREATE TABLE customer_setup (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(150) NOT NULL,
+    complete_address VARCHAR(255) NOT NULL,
+    contact_number VARCHAR(30) NOT NULL
+);
+
+____________________________________________________________________________
+
+ALTER TABLE customer_setup
+ADD COLUMN login_id INT NULL UNIQUE;
+
+ALTER TABLE customer_setup
+ADD CONSTRAINT fk_customer_login
+FOREIGN KEY (login_id)
+REFERENCES login(id)
+ON DELETE CASCADE;
+
+___________________________________________________________________________
+
+CREATE TABLE neworder (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    login_id INT NOT NULL,
+    quantity INT NOT NULL,
+    order_type VARCHAR(50) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    order_status VARCHAR(30) DEFAULT 'Pending',
+
+    CONSTRAINT fk_neworder_login
+        FOREIGN KEY (login_id)
+        REFERENCES login(id)
+        ON DELETE CASCADE
+);
+
+____________________________________________________________________________
